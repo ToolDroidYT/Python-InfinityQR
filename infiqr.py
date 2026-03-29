@@ -18,7 +18,6 @@ def loading_animation(stop_event, message="Generating..."):
     sys.stdout.flush()
 
 def generate_infinite_qr(data, filename="infinite_qr.gif", frames=60, size=1024):
-    # Increased version to 5 for a denser grid
     qr = qrcode.QRCode(
         version=5,
         error_correction=qrcode.constants.ERROR_CORRECT_H,
@@ -99,7 +98,7 @@ def generate_infinite_qr(data, filename="infinite_qr.gif", frames=60, size=1024)
         filename,
         save_all=True,
         append_images=img_list[1:],
-        duration=24, # ~30fps
+        duration=24,
         loop=0,
         optimize=True
     )
@@ -127,7 +126,6 @@ if __name__ == "__main__":
     if not filename.lower().endswith(".gif"):
         filename += ".gif"
         
-    # print(f"\n\033[96mGenerating '{filename}' with content '{data}'...\033[0m")
     print()
     
     stop_event = threading.Event()
