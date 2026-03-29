@@ -80,7 +80,7 @@ def generate_infinite_qr(data, filename="infinite_qr.gif", frames=60, size=1024)
         filename,
         save_all=True,
         append_images=img_list[1:],
-        duration=33, # ~30fps
+        duration=24, # ~30fps
         loop=0,
         optimize=True
     )
@@ -94,14 +94,14 @@ if __name__ == "__main__":
     RESET = '\033[0m'
     BOLD = '\033[1m'
 
-    print(f"\n{CYAN}{BOLD}=== Infinite QR Code Generator ==={RESET}\n")
+    print(f"\n{CYAN}{BOLD}Infinite QR Code Generator{RESET}\n")
     
-    data = input(f"{YELLOW}?{RESET} Enter QR Content (URL or Text): ").strip()
+    data = input(f"{YELLOW}>{RESET} Enter QR Content (URL or Text): ").strip()
     while not data:
         print(f"{RED}  Content cannot be empty. Please try again.{RESET}")
-        data = input(f"{YELLOW}?{RESET} Enter QR Content (URL or Text): ").strip()
+        data = input(f"{YELLOW}>{RESET} Enter QR Content (URL or Text): ").strip()
         
-    filename = input(f"{YELLOW}?{RESET} Enter Output Filename [default: infinite_qr.gif]: ").strip()
+    filename = input(f"{YELLOW}>{RESET} Enter Output Filename [default: infinite_qr.gif]: ").strip()
     if not filename:
         filename = "infinite_qr.gif"
         
