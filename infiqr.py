@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 import qrcode
 from PIL import Image, ImageDraw
 import sys
