@@ -15,7 +15,7 @@ def loading_animation(stop_event, message="Generating..."):
     sys.stdout.write(f"\r\033[96m{message} Done!\033[0m\n")
     sys.stdout.flush()
 
-def generate_infinite_qr(data, filename="infinite_qr.gif", frames=120, size=800):
+def generate_infinite_qr(data, filename="infinite_qr.gif", frames=60, size=1024):
     # Increased version to 5 for a denser grid
     qr = qrcode.QRCode(
         version=5,
