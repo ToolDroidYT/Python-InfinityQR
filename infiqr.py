@@ -25,16 +25,33 @@ def generate_infinite_qr(data, filename="infinite_qr.gif", frames=60, size=1024)
     )
     qr.add_data(data)
     qr.make(fit=True)
-    base_img = qr.make_image(fill_color="black", back_color="white").convert("RGBA")
+    base_img = qr.make_image(fill_color="black", back_color="white").convert("RGB")
     
     # Balanced zoom_range to prevent data destruction
     zoom_range = 3.0 
     
+    # Cut a clean white hole in the center so the next layer doesn't abruptly slice data blocks.
+    # The hole must be slightly larger than the inner scale to prevent antialiasing artifacts (faint lines).
+    draw_base = ImageDraw.Draw(base_img)
+    bw, bh = base_img.size
+    hole_w = bw / zoom_range
+    hole_h = bh / zoom_range
+    margin = 2 # slightly larger than 1 source pixel to capture bilinear blur
+    draw_base.rectangle(
+        [
+            (bw - hole_w)/2 - margin,
+            (bh - hole_h)/2 - margin,
+            (bw + hole_w)/2 + margin,
+            (bh + hole_h)/2 + margin
+        ],
+        fill="white"
+    )
+
     img_list = []
 
     for i in range(frames):
         current_scale = pow(zoom_range, i / frames)
-        frame = Image.new("RGBA", (size, size), "white")
+        frame = Image.new("RGB", (size, size), "white")
         
         # Layer 1: Outer QR
         outer_dim = int(size * current_scale)
